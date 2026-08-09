@@ -1,34 +1,56 @@
+# Logging Unhandled Exceptions
 
-The MAUI platform have failed to provide an unified way of tracking unhandled exceptions.
+.NET MAUI does not provide a single cross-platform event that covers all unhandled exception paths. The underlying .NET and native platforms have their own exception handling mechanisms.
 
-The normal way would be to hook into `AppDomain.CurrentDomain.UnhandledException`, but extra logic needed for iOS and Android:
-
-Exceptions on iOS flows through AppDomain.CurrentDomain.UnhandledException, but one must set [UnwindNativeCode](https://github.com/xamarin/xamarin-macios/issues/15252):
+For managed exceptions, the general .NET mechanism is `AppDomain.CurrentDomain.UnhandledException`:
 ```csharp
-ObjCRuntime.Runtime.MarshalManagedException += (_, args) =>
+AppDomain.CurrentDomain.UnhandledException += (sender, args) =>
 {
-    args.ExceptionMode = ObjCRuntime.MarshalManagedExceptionMode.UnwindNativeCode;
+    // Log args.ExceptionObject
 };
 ```
 
-Exceptions on Android only flows through `Android.Runtime.AndroidEnvironment.UnhandledExceptionRaiser`:
-```csharp
+However, platform-specific exception handling can require additional hooks.
+
+## Android
+
+On Android, unhandled managed exceptions that are translated into Android `throwables` can be observed through `Android.Runtime.AndroidEnvironment.UnhandledExceptionRaiser`:
+
 Android.Runtime.AndroidEnvironment.UnhandledExceptionRaiser += (sender, args) =>
 {
-    // Log unhandled args.Exception
+    // Log args.Exception
 };
-```
 
-NLog.Targets.MauiLog includes unified method to setup `UnhandledExceptionEventHandler`:
+## iOS
+
+.NET for iOS has exception marshaling between managed and Objective-C code. The runtime exposes `Runtime.MarshalManagedException` and `Runtime.MarshalObjectiveCException` for observing exceptions crossing the managed/native boundary.
+
+The exception marshaling behavior depends on the runtime and configuration. In particular, `UnwindNativeCode` is not universally applicable and isn't available when using CoreCLR.
+
+See [Exception marshaling](https://learn.microsoft.com/en-us/dotnet/ios/advanced-concepts/exception-marshaling) for details.
+
+## NLog.Targets.MauiLog
+
+**NLog.Targets.MauiLog** provides a unified setup method for registering platform-specific unhandled-exception handlers:
 ```csharp
-NLog.LogManager.Setup().RegisterMauiLog((sender, ex) => {
-    NLog.LogManager.GetLogger("Application").Fatal(ex, "Unhandled Exception");
+NLog.LogManager.Setup().RegisterMauiLog((sender, ex) =>
+{
+    NLog.LogManager.GetLogger("Application")
+        .Fatal(ex, "Unhandled Exception");
 });
 ```
 
-One can also consider monitoring unobserved task exceptions:
+This sets up the platform-specific handlers supported by MauiLog and forwards the exceptions to the supplied callback.
+
+## Unobserved task exceptions
+
+Applications can also monitor unobserved task exceptions:
 ```csharp
-TaskScheduler.UnobservedTaskException += (sender, args) => {
-    NLog.LogManager.GetLogger("Application").Error(args.Exception, "Unobserved Task Exception");
+TaskScheduler.UnobservedTaskException += (sender, args) =>
+{
+    NLog.LogManager.GetLogger("Application")
+        .Error(args.Exception, "Unobserved Task Exception");
 };
-```
+``` csharp
+
+`TaskScheduler.UnobservedTaskException` is separate from unhandled-exception handling and should be treated as an additional diagnostic hook rather than a replacement for it.
