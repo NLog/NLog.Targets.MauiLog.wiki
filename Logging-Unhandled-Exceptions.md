@@ -1,8 +1,7 @@
 # Logging Unhandled Exceptions
+NET MAUI does not provide a single cross-platform event that covers all unhandled exception paths. The underlying .NET and native platforms have their own exception handling mechanisms.
 
-.NET MAUI does not provide a single cross-platform event that covers all unhandled exception paths. The underlying .NET and native platforms have their own exception handling mechanisms.
-
-For managed exceptions, the general .NET mechanism is `AppDomain.CurrentDomain.UnhandledException`:
+For managed exceptions, the general .NET mechanism is  `AppDomain.CurrentDomain.UnhandledException`:
 ```csharp
 AppDomain.CurrentDomain.UnhandledException += (sender, args) =>
 {
@@ -23,7 +22,9 @@ Android.Runtime.AndroidEnvironment.UnhandledExceptionRaiser += (sender, args) =>
 ```
 ## iOS
 
-NET for iOS and Mac Catalyst has additional exception handling for exceptions crossing the managed/native boundary. The runtime provides `Runtime.MarshalManagedException` and `Runtime.MarshalObjectiveCException` for observing exceptions during this marshaling.
+Exceptions on iOS and Mac Catalyst can cross the managed/native boundary and are subject to the platform's exception marshaling behavior.
+
+The .NET runtime provides `Runtime.MarshalManagedException` and `Runtime.MarshalObjectiveCException` for observing exceptions during this process. These exception paths can be relevant when diagnosing application failures that are not reported through the general .NET unhandled-exception event.
 
 These events are intended for monitoring and controlling exception marshaling, rather than as general unhandled-exception events. In particular, `UnwindNativeCode` is not supported by CoreCLR and causes the process to abort instead.
 
@@ -40,7 +41,7 @@ NLog.LogManager.Setup().RegisterMauiLog((sender, ex) =>
 });
 ```
 
-This registers the platform-specific handlers supported by MauiLog and forwards the exceptions to the supplied callback.
+The handler is intended for logging application failures. It does not replace native crash reporting and cannot capture failures where the process terminates before managed code can handle or log the exception.
 
 ## Unobserved task exceptions
 
