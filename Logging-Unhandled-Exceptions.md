@@ -51,6 +51,6 @@ TaskScheduler.UnobservedTaskException += (sender, args) =>
     NLog.LogManager.GetLogger("Application")
         .Error(args.Exception, "Unobserved Task Exception");
 };
-``` csharp
+```
 
 `TaskScheduler.UnobservedTaskException` is separate from unhandled-exception handling and should be treated as an additional diagnostic hook rather than a replacement for it.
