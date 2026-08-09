@@ -20,7 +20,7 @@ Android.Runtime.AndroidEnvironment.UnhandledExceptionRaiser += (sender, args) =>
     // Log args.Exception
 };
 ```
-## iOS
+## Apple iOS
 
 Exceptions on iOS and Mac Catalyst can cross the managed/native boundary and are subject to the platform's exception marshaling behavior.
 
