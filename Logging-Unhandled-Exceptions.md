@@ -15,12 +15,12 @@ However, platform-specific exception handling can require additional hooks.
 ## Android
 
 On Android, unhandled managed exceptions that are translated into Android `throwables` can be observed through `Android.Runtime.AndroidEnvironment.UnhandledExceptionRaiser`:
-
+```csharp
 Android.Runtime.AndroidEnvironment.UnhandledExceptionRaiser += (sender, args) =>
 {
     // Log args.Exception
 };
-
+```
 ## iOS
 
 .NET for iOS has exception marshaling between managed and Objective-C code. The runtime exposes `Runtime.MarshalManagedException` and `Runtime.MarshalObjectiveCException` for observing exceptions crossing the managed/native boundary.
