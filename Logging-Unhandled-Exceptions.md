@@ -23,9 +23,9 @@ Android.Runtime.AndroidEnvironment.UnhandledExceptionRaiser += (sender, args) =>
 ```
 ## iOS
 
-.NET for iOS has exception marshaling between managed and Objective-C code. The runtime exposes `Runtime.MarshalManagedException` and `Runtime.MarshalObjectiveCException` for observing exceptions crossing the managed/native boundary.
+NET for iOS and Mac Catalyst has additional exception handling for exceptions crossing the managed/native boundary. The runtime provides `Runtime.MarshalManagedException` and `Runtime.MarshalObjectiveCException` for observing exceptions during this marshaling.
 
-The exception marshaling behavior depends on the runtime and configuration. In particular, `UnwindNativeCode` is not universally applicable and isn't available when using CoreCLR.
+These events are intended for monitoring and controlling exception marshaling, rather than as general unhandled-exception events. In particular, `UnwindNativeCode` is not supported by CoreCLR and causes the process to abort instead.
 
 See [Exception marshaling](https://learn.microsoft.com/en-us/dotnet/ios/advanced-concepts/exception-marshaling) for details.
 
@@ -40,7 +40,7 @@ NLog.LogManager.Setup().RegisterMauiLog((sender, ex) =>
 });
 ```
 
-This sets up the platform-specific handlers supported by MauiLog and forwards the exceptions to the supplied callback.
+This registers the platform-specific handlers supported by MauiLog and forwards the exceptions to the supplied callback.
 
 ## Unobserved task exceptions
 
