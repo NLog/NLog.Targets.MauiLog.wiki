@@ -81,9 +81,20 @@ The maximum number of records is controlled by the code adding records to the co
 ## 3. Display the records
 MAUI's `CollectionView` can display the `ObservableCollection` directly.
 
-For example:
+The `local` XAML namespace must reference the namespace containing `MauiProgram`. For example, if `MauiProgram` is in the `MauiApp2` namespace, add the following to your `ContentPage`:
+
 ```xml
-<CollectionView ItemsSource="{x:Static local:MauiProgram.LogRecords}" ItemsUpdatingScrollMode="KeepLastItemInView">
+<ContentPage
+    ...
+    xmlns:local="clr-namespace:MauiApp2">
+```
+
+You can then bind the `CollectionView` directly to the static `LogRecords` collection:
+```xml
+<CollectionView
+    ItemsSource="{x:Static local:MauiProgram.LogRecords}"
+    ItemsUpdatingScrollMode="KeepLastItemInView">
+
     <CollectionView.ItemTemplate>
         <DataTemplate>
             <Grid
