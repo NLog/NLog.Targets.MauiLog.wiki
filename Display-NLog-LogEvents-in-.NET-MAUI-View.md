@@ -2,7 +2,7 @@ This guide shows a simple way to display NLog log events directly inside a .NET 
 
 The approach consists of three steps:
 - Define a `LogRecord`
-- Capture NLog events in the collection `ObservableCollection<LogRecord>`
+- Add NLog events to the collection `ObservableCollection<LogRecord>`
 - Display the collection using a MAUI `CollectionView`
 
 The result is a simple in-app log viewer without introducing a dedicated logging UI component.
@@ -18,7 +18,7 @@ public sealed record LogRecord(
     Exception? Exception);
 ```
 
-## 2. Capture NLog events in the collection
+## 2. Add NLog events to the collection
 Use an NLog `MethodCallTarget` for converting `LogEventInfo` and adding to the `LogRecords`-collection.
 
 The method can look like this:
