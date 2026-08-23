@@ -134,4 +134,4 @@ ObservableCollection<LogRecord>
 CollectionView
 ```
 
-This approach adds an in-app log viewer without changing existing logging calls or requiring you to implement a custom NLog target.
+This approach adds an in-app log viewer without changing existing logging calls and can be easily adjusted to your requirements.
