@@ -74,9 +74,7 @@ public static class MauiProgram
 }
 ```
 
-The target is simply another destination for NLog events; your existing logging calls do not need to change.
-
-The maximum number of records is also controlled by the target. The `ObservableCollection` itself remains a normal MAUI/.NET collection.
+The target is simply another destination for NLog events; your existing logging calls do not need to change. The maximum number of records is also controlled by the target.
 
 ## 3. Display the records
 MAUI's `CollectionView` can display the `ObservableCollection` directly.
@@ -133,4 +131,5 @@ ObservableCollection<LogRecord>
     ↓
 CollectionView
 ```
-This gives you a lightweight in-app NLog viewer while keeping the existing NLog configuration and logging calls unchanged.
+
+This approach adds an in-app log viewer without changing existing logging calls or requiring a custom NLog target.
