@@ -118,7 +118,7 @@ You now have a simple log view showing:
 
 The basic `LogRecord` can be extended to also include structured information like `IReadOnlyDictionary<string, object?> Properties` if needed.
 
-You can also add filtering, searching, level-specific colors, a clear button, or pause automatic scrolling without changing the basic NLog integration.
+You can also add filtering, searching, level-specific colors, a clear button, or control automatic scrolling without changing the basic NLog integration.
 
 ## Summary
 The complete setup is intentionally simple:
