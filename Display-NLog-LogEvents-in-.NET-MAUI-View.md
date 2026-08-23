@@ -96,7 +96,7 @@ You can then bind the `CollectionView` directly to the static `LogRecords` colle
     ItemsUpdatingScrollMode="KeepLastItemInView">
 
     <CollectionView.ItemTemplate>
-        <DataTemplate x:DataType="local:LogRecord">
+        <DataTemplate>
             <Grid
                 Padding="8,4"
                 ColumnDefinitions="Auto,Auto,Auto,*"
