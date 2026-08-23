@@ -12,7 +12,7 @@ First, define the information you want to display.
 ```csharp
 public sealed record LogRecord(
     DateTime Timestamp,
-    LogLevel Level,
+    NLog.LogLevel Level,
     string Logger,
     string Message,
     Exception? Exception);
