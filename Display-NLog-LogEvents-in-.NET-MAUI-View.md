@@ -74,7 +74,7 @@ public static class MauiProgram
 }
 ```
 
-The important point is that you don't need to replace your existing logging configuration. The target is simply another destination for the same NLog events.
+The target is simply another destination for NLog events; your existing logging calls do not need to change.
 
 The maximum number of records is also controlled by the target. The `ObservableCollection` itself remains a normal MAUI/.NET collection.
 
