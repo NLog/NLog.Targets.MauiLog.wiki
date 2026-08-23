@@ -83,7 +83,7 @@ MAUI's `CollectionView` can display the `ObservableCollection` directly.
 
 For example:
 ```xml
-<CollectionView ItemsSource="{x:Static local:MauiProgram.LogRecords}">
+<CollectionView ItemsSource="{x:Static local:MauiProgram.LogRecords}" ItemsUpdatingScrollMode="KeepLastItemInView">
     <CollectionView.ItemTemplate>
         <DataTemplate>
             <Grid
