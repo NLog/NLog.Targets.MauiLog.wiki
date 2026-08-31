@@ -145,4 +145,4 @@ ObservableCollection<LogRecord>
 CollectionView
 ```
 
-This approach provides a lightweight in-app log viewer without changing existing logging calls, while leaving the UI and functionality entirely under your control. It can be further extended to meet your application's requirements, or serve as an example of using NLog `MethodCallTarget` as a bridge to an existing LogViewer control.
+This approach provides a lightweight in-app log viewer without changing existing logging calls, while leaving the UI and functionality entirely under your control. It can be further extended to meet your application's requirements, or serve as an example of using NLog [MethodCallTarget](https://github.com/NLog/NLog/wiki/MethodCall-target) as a bridge to an existing LogViewer control.
