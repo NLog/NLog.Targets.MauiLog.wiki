@@ -74,7 +74,7 @@ public static class MauiProgram
 }
 ```
 
-The target is simply another destination for NLog events; your existing logging calls do not need to change.
+The `MethodCallTarget` is just another destination for NLog events; your existing logging calls do not need to change.
 
 The maximum number of records is controlled by the code adding records to the collection, keeping the in-memory log bounded.
 
